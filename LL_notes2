@@ -1,0 +1,299 @@
+import  java.util.*;
+class Node
+{
+	int data;
+	Node next;
+}
+class SL
+{
+
+
+   static Node create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null,head=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+       return head;
+   }
+   static void disp(Node head)
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static Node merge(Node A,Node B)
+   {
+            
+         if(A==null && B==null)
+         {
+            return null;
+         }
+         if(A==null)
+         {
+            A=B;
+            return A;
+         }
+         Node ptr=A;
+         while(ptr.next!=null)
+         {
+            ptr=ptr.next;
+         }
+         ptr.next=B;
+         return A;
+
+   }
+
+}
+
+class Test
+{
+	public static void main(String arg[])
+	{
+    Node A=SL.create();
+    Node B=SL.create();
+       System.out.print("first linklist ");
+      SL.disp(A);
+         System.out.print("second linklist ");
+      SL.disp(B);
+      A=SL.merge(A,B);
+	System.out.println("After merge  ");
+    SL.disp(A);
+	      
+	}
+}
+
+
+
+
+
+
+
+
+
+import  java.util.*;
+class Node
+{
+    int data;
+    Node next;
+}
+class SL
+{
+   static Node create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null,head=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+       return head;
+   }
+   static void disp(Node head)
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static Node merge(Node A,Node B)
+   {
+            
+         if(A==null && B==null)
+         {
+            return null;
+         }
+        Node chead=null,ptr=null;
+        while(A!=null)
+        {
+            Node cur=new Node();
+            cur.data=A.data;
+            if(chead==null)
+            {
+               chead=cur;
+            }
+            else
+            {
+               ptr.next=cur;
+            }
+            ptr=cur;
+            A=A.next;  
+        }
+           while(B!=null)
+        {
+            Node cur=new Node();
+            cur.data=B.data;
+            if(chead==null)
+            {
+               chead=cur;
+            }
+            else
+            {
+               ptr.next=cur;
+            }
+            ptr=cur;
+            B=B.next;  
+        }
+        ptr.next=null;
+       return chead;
+
+   }
+}
+class Test
+{
+    public static void main(String arg[])
+    {
+    Node A=SL.create();
+    Node B=SL.create();
+       System.out.print("first linklist ");
+      SL.disp(A);
+         System.out.print("second linklist ");
+      SL.disp(B);
+   Node C=SL.merge(A,B);
+
+    System.out.println("After merge  ");
+    SL.disp(C);       
+    }
+}
+
+
+
+
+
+
+
+
+
+import java.util.*;
+class Node {
+    int data;
+    Node next;
+}
+class SL {
+    static Node create() {
+        Scanner sc = new Scanner(System.in);
+        Node cur = null, ptr = null, head = null;
+        char ch = 'y';
+        int c = 0;
+        while (ch == 'y') {
+            cur = new Node();
+            c++;
+            System.out.println("Enter node " + c + " data: ");
+            cur.data = sc.nextInt();
+            cur.next = null;
+            if (head == null) {
+                head = cur;
+            } else {
+                ptr.next = cur;
+            }
+            ptr = cur;
+            System.out.println("To create new node press y ");
+            ch = sc.next().charAt(0);
+        }
+        return head;
+    }
+    static void disp(Node head) {
+        System.out.println("Elements are: ");
+        Node ptr = head;
+        while (ptr != null) {
+            System.out.println(ptr.data);
+            ptr = ptr.next;
+        }
+    }
+
+    // ✅ Append new node at the end
+    static Node append(Node head, int ele) {
+        Node newNode = new Node();
+        newNode.data = ele;
+        newNode.next = null;
+
+        if (head == null) {
+            return newNode;
+        }
+
+        Node temp = head;
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        return head;
+    }
+
+    // ✅ Merge two lists using append()
+    static Node merge(Node A, Node B) {
+        Node chead = null;
+        // copy A
+        while (A != null || B!=null) {
+
+            if(A!=null)
+            {
+                chead = append(chead, A.data);
+                A = A.next;
+            }
+            if (B != null) {
+            chead = append(chead, B.data);
+            B = B.next;
+        }
+    }
+        return chead;
+    }
+}
+class Test {
+    public static void main(String arg[]) {
+        Node A = SL.create();
+        Node B = SL.create();
+
+        System.out.println("First linked list:");
+        SL.disp(A);
+
+        System.out.println("Second linked list:");
+        SL.disp(B);
+
+        Node C = SL.merge(A, B);
+        System.out.println("After merge:");
+        SL.disp(C);
+    }
+}

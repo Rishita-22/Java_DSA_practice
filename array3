@@ -1,0 +1,637 @@
+serach elemennt delete after element
+serach elemennt delete before element
+serach element insert new element after 
+serach element insert new element after  all loaction
+serach element insert new element before
+serach element insert new element after  all loaction
+serach element insert new element before all location
+
+
+assgin one array to another array
+__________________________
+
+int a=10;
+double b;
+b=a; // valid
+
+int a[]=new int[3];
+double b[]=new double[5];
+b=a; // invalid
+
+b[0]=a[0];  //valid
+
+int a[]=new int[3];
+int b[]=a;  //valid
+
+array size fixed 
+___________________________
+int arr[]=new int[5];
+arr=new int[7];
+
+
+int arr[]=new int[5];
+sop(arr);
+arr=new int[7];
+sop(arr);
+
+
+union
+intersection
+
+
+
+
+
+
+2d array
+______________
+
+How to declare 2d array
+
+datatype arrname[][];
+
+int    arr[][];
+
+How to create or instatntion  2d array
+__________________________________________
+
+datatype arrname[][];
+arrname=new datatype[r][c];
+
+or
+datatype arrname[][]=new datatype[r][c];
+
+r->collection of 1 darray 
+c->each 1d array no of elements (every row same element  matrix format)
+
+
+initlization
+____________
+arrname[rindex][cindex]=element;
+
+
+class TwoDArrayExample
+{
+    public static void main(String[] args)
+    {
+        int arr[][];
+        arr = new int[2][3];
+
+        arr[0][0] = 10;
+        arr[0][1] = 20;
+        arr[0][2] = 30;
+        arr[1][0] = 40;
+        arr[1][1] = 50;
+        arr[1][2] = 60;
+
+        int i, j;
+
+        for (i = 0; i < 2; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
+
+o/p - C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10      20      30
+40      50      60
+
+
+
+
+
+2d array intlizatioin in single line
+___________________________________
+
+datatype arrname[][]={list of data};
+
+
+
+
+int arr[][]={{10,20,30},{40,50,60}};
+int i,j;
+for(i=0;i<2;i++)
+{
+	for(j=0;j<3;j++)
+	{
+	  System.out.print(arr[i][j]+"\t");
+	}
+	System.out.println();
+}
+
+
+o/p-
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10      20      30
+40      50      60
+
+
+
+
+
+int arr[][]={{10,20,30},{40,50,60},{70,80,90}};
+int i,j;
+for(i=0;i<arr.length;i++)
+{
+	for(j=0;j<arr[i].length;j++)
+	{
+	  System.out.print(arr[i][j]+"\t");
+	}
+	System.out.println();
+}
+
+o/p- 
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10      20      30
+40      50      60
+70      80      90
+
+
+
+
+
+
+jagged array
+______________
+int arr[][]={{10,20,30},{40,50},{70}};
+int i,j;
+for(i=0;i<arr.length;i++)
+{
+	for(j=0;j<arr[i].length;j++)
+	{
+	  System.out.print(arr[i][j]+"\t");
+	}
+	System.out.println();
+}
+
+o/p- 
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10      20      30
+40      50
+70
+
+
+
+
+
+
+
+
+for each  loop
+___________
+
+
+for (element :arrname)
+{
+	
+}
+
+
+
+
+int arr[]={10,20,30,40};
+for(int ele:arr)
+{
+	System.out.println(ele);
+}
+
+o/p-
+
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10
+20
+30
+40
+
+
+
+
+
+display 2d array using for each loop
+_________________________________________
+
+int arr[][]={{10,20,30},{40,50},{70}};
+
+for(int i[]:arr)
+{
+	for(int j:i)
+	{
+	  System.out.print(j+"\t");
+	}
+	System.out.println();
+}
+
+o/p-
+
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+10      20      30
+40      50
+70
+
+
+
+
+
+
+________________________________________________________________________________
+
+
+
+import java.util.Scanner;
+
+class TwoDArrayExample
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int arr[][];
+        arr = new int[2][3];
+
+        System.out.println("Enter 6 elements:");
+
+        int i, j;
+
+        for (i = 0; i < 2; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                arr[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Elements are:");
+
+        for (i = 0; i < 2; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+
+o/p- 
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+Enter 6 elements:
+1
+2
+3
+4
+5
+6
+Elements are:
+1       2       3
+4       5       6
+
+
+
+
+_______________________________________________________________________________________
+
+Average calculation - 
+
+
+
+import java.util.Scanner;
+
+class TwoDArrayExample
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int mark[][];
+        mark = new int[3][4];
+
+        int i, j;
+
+        for (i = 0; i < 3; i++)
+        {
+            System.out.println("Enter student " + (i + 1));
+            for (j = 0; j < 4; j++)
+            {
+                System.out.print("Enter mark " + (j + 1) + ": ");
+                mark[i][j] = sc.nextInt();
+            }
+        }
+
+        int total = 0;
+
+        System.out.println("stud\tm1\tm2\tm3\tm4\ttotal\tavg");
+
+        for (i = 0; i < 3; i++)
+        {
+            System.out.print((i + 1) + "\t");
+            for (j = 0; j < 4; j++)
+            {
+                System.out.print(mark[i][j] + "\t");
+                total = total + mark[i][j];
+            }
+            System.out.println(total + "\t" + (total / 4));
+            total = 0;
+        }
+
+        sc.close();
+    }
+}
+
+o/p- 
+
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+Enter student 1
+Enter mark 1: 50
+Enter mark 2: 90
+Enter mark 3: 40
+Enter mark 4: 60
+Enter student 2
+Enter mark 1: 50
+Enter mark 2: 30
+Enter mark 3: 80
+Enter mark 4: 80
+Enter student 3
+Enter mark 1: 90
+Enter mark 2: 50
+Enter mark 3: 80
+Enter mark 4: 70
+stud    m1      m2      m3      m4      total   avg
+1       50      90      40      60      240     60
+2       50      30      80      80      240     60
+3       90      50      80      70      290     72
+
+
+
+
+_______________________________________________________________________________________________
+
+
+Create and Display a Dynamic 2D Array
+
+
+
+import java.util.Scanner;
+
+class Dynamic2DArray
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int arr[][];
+
+        System.out.println("Enter number of rows and columns:");
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+
+        arr = new int[r][c];
+
+        System.out.println("Enter " + (r * c) + " elements:");
+
+        int i, j;
+
+        for (i = 0; i < r; i++)
+        {
+            for (j = 0; j < c; j++)
+            {
+                arr[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Elements are:");
+
+        for (i = 0; i < r; i++)
+        {
+            for (j = 0; j < c; j++)
+            {
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+
+o/p-
+
+C:\Users\hp\Desktop\java dsa>java TwoDArrayExample
+Enter student 1
+Enter mark 1: 50
+Enter mark 2: 60
+Enter mark 3: 40
+Enter mark 4: 30
+Enter student 2
+Enter mark 1: 60
+Enter mark 2: 70
+Enter mark 3: 80
+Enter mark 4: 90
+Enter student 3
+Enter mark 1: 90
+Enter mark 2: 90
+Enter mark 3: 90
+Enter mark 4: 100
+stud    m1      m2      m3      m4      total   avg
+1       50      60      40      30      180     45
+2       60      70      80      90      300     75
+3       90      90      90      100     370     92
+
+
+
+
+____________________________________________________________________________________________
+
+
+passing 2d array in method
+
+
+
+
+import java.util.*;
+
+class Test
+{
+    static void input(int arr[][], int r, int c, Scanner sc)
+    {
+        System.out.println("Enter " + (r * c) + " elements:");
+        int i, j;
+
+        for (i = 0; i < r; i++)
+        {
+            for (j = 0; j < c; j++)
+            {
+                arr[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    static void disp(int arr[][], int r, int c)
+    {
+        System.out.println("Elements are:");
+        int i, j;
+
+        for (i = 0; i < r; i++)
+        {
+            for (j = 0; j < c; j++)
+            {
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter 2D array rows and columns:");
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+
+        int arr[][] = new int[r][c];
+
+        input(arr, r, c, sc);   // method call
+        disp(arr, r, c);        // method call
+
+        sc.close();
+    }
+}
+
+
+o/p- 
+
+C:\Users\hp\Desktop\java dsa>java Test
+Enter 2D array rows and columns:
+4
+4
+Enter 16 elements:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+Elements are:
+1       2       3       4
+5       6       7       8
+9       10      11      12
+13      14      15      16
+
+
+
+_________________________________________________________________________________________
+
+
+
+import java.util.*;
+
+class TwoDArray
+{
+    int arr[][];
+    int r, c;
+    Scanner sc;
+
+    // Constructor to initialize array and take input
+    TwoDArray(int rows, int cols)
+    {
+        sc = new Scanner(System.in);
+        r = rows;
+        c = cols;
+        arr = new int[r][c];
+
+        System.out.println("Enter " + (r * c) + " elements:");
+        for (int i = 0; i < r; i++)
+        {
+            for (int j = 0; j < c; j++)
+            {
+                arr[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    // Method to display array
+    void display()
+    {
+        System.out.println("Elements are:");
+        for (int i = 0; i < r; i++)
+        {
+            for (int j = 0; j < c; j++)
+            {
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
+
+class Test
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter number of rows and columns:");
+        int rows = sc.nextInt();
+        int cols = sc.nextInt();
+
+        // Object creation → constructor is called automatically
+        TwoDArray obj = new TwoDArray(rows, cols);
+
+        // Display array
+        obj.display();
+
+        sc.close();
+    }
+}
+
+o/p-
+
+C:\Users\hp\Desktop\java dsa>java Test
+Enter number of rows and columns:
+4
+4
+Enter 16 elements:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+Elements are:
+1       2       3       4
+5       6       7       8
+9       10      11      12
+13      14      15      16

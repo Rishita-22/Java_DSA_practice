@@ -1,0 +1,671 @@
+slingelist insertbeg
+__________________
+
+import  java.util.*;
+class Node
+{
+	int data;
+	Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static void insertbeg(int ele)
+   {
+
+            Node cur=new Node();
+            cur.data=ele;
+            cur.next=head;
+            head=cur;
+            System.out.println(ele+" insert beging ");
+
+   }
+}
+class Test
+{
+	public static void main(String arg[])
+	{
+      SL.create();
+      SL.disp();
+      SL.insertbeg(5);
+      SL.disp();
+		
+	      
+	}
+}
+
+
+
+
+insertend
+________________
+
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static void insertend(int ele)
+   {
+
+            Node cur=new Node();
+            cur.data=ele;
+            cur.next=null;
+            System.out.println(ele+" insert last ");
+            if(head==null)
+            {
+               head=cur;
+               return ;
+
+            }
+            Node temp=head;
+            while(temp.next!=null)
+            {
+                temp=temp.next;
+            }
+             temp.next=cur;
+
+   }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      SL.insertend(5);
+      SL.disp();
+      
+         
+   }
+}
+
+
+
+
+deletebeg
+______________
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static void deletebeg()
+   {
+
+            if(head==null)
+            {
+               System.out.println("no element ");
+               return ;
+            }
+            System.out.println("delete element ="+head.data);
+            head=head.next;
+   }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      SL.deletebeg();
+      SL.disp();
+      
+         
+   }
+}
+
+
+
+
+
+deletend
+_____________
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static void deleteend()
+   {
+
+            if(head==null)
+            {
+               System.out.println("no element ");
+               return ;
+            }
+            Node temp=head;
+            if(head.next==null)
+            {
+                 System.out.println("delete element="+temp.data);
+                 head=null;
+                 return ;
+            }
+            while(temp.next.next!=null)
+            {
+               temp=temp.next;
+            }
+            System.out.println("delete element ="+temp.next.data);
+            temp.next=null;
+   }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      SL.deleteend();
+       SL.deleteend();
+      SL.disp();
+      
+         
+   }
+}
+
+
+
+sumele
+______________
+
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+   static int sumele()
+   {
+
+        if(head==null)
+        {
+          return 0;
+        }
+        Node ptr=head;
+        int s=0;
+        while(ptr!=null)
+        {
+           s=s+ptr.data;
+           ptr=ptr.next;
+        }
+        return s;
+
+   }
+
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      int res=SL.sumele();
+      System.out.println("sum of element="+res);
+         
+   }
+}
+
+
+
+big element
+___________-
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+ 
+
+
+static int bigele(){
+        if(head==null){
+        
+        return -1;
+        }
+         
+         Node temp= head;
+        int MAX = Integer.MIN_VALUE; 
+        while(temp != null){
+                if(MAX < temp.data){
+                MAX = temp.data;
+                }
+                temp=temp.next;
+        }
+        return MAX;   
+    }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      int b=SL.bigele();
+     if(b==-1)
+     {
+        System.out.println("no element ");
+     }
+     else
+     {
+        System.out.println("big element ="+b);
+     }
+         
+   }
+}
+
+
+
+serach element
+__________________
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+ 
+
+
+static void searchele(int key){
+        if(head==null){
+        System.out.println("No elements to search");
+        return;
+        }
+        Node temp = head;
+        while (temp!= null){
+                if(key==temp.data){
+                System.out.println(key+" found");
+                return;
+                }
+                temp=temp.next;
+
+        }
+        System.out.println(key+" not found");
+    }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      SL.searchele(25);
+
+         
+   }
+}
+
+
+
+searchall
+________________
+
+
+
+
+import  java.util.*;
+class Node
+{
+   int data;
+   Node next;
+}
+class SL
+{
+
+   static Node head=null;
+   static void create()
+   {
+        Scanner sc=new Scanner(System.in);
+       Node cur=null,ptr=null;
+       char ch='y';
+       int c=0;
+       while(ch=='y')
+       {
+           cur=new Node();
+          c++;
+          System.out.println("enter node "+c+ " data ");
+           cur.data=sc.nextInt();
+           cur.next=null;
+            if(head==null)
+            {
+               head=cur;
+            }
+            else
+            {
+                ptr.next=cur;
+            }
+            ptr=cur;
+            System.out.println("to create new node press y ");
+            ch=sc.next().charAt(0);
+       }
+   }
+   static void disp()
+   {
+      System.out.println("elements are ");
+        Node  ptr=head;
+         while(ptr!=null)
+         {
+            System.out.println(ptr.data);
+            ptr=ptr.next;
+         }
+   }
+ 
+
+
+static void serachledelete(int ele){
+       
+       if(head==null)
+       {
+         System.out.println("no element ");
+         return ;
+       }
+       if(head.data==ele)
+       {
+         System.out.println("delete element= "+ele);
+         head=head.next;
+         return ;
+
+       }
+       Node temp=head;
+       while(temp.next.data!=ele)
+       {
+           temp=temp.next;
+       }
+       if(temp.next.data==ele)
+       {
+         temp.next=temp.next.next;
+       }
+
+    }
+}
+class Test
+{
+   public static void main(String arg[])
+   {
+      SL.create();
+      SL.disp();
+      SL.serachledelete(25);
+       SL.disp(); 
+   }
+}
